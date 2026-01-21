@@ -22,12 +22,18 @@ export default class MainScene extends Phaser.Scene {
   create() {
     this.textures.get("player").setFilter(Phaser.Textures.FilterMode.NEAREST);
     this.scene.run("ui");
-    this.drawBoundBox();
+    this.calcBoundBox();
+    /*  this.drawBoundBox(); */
     this.initTracks();
-    this.renderTrack(); 
+    this.renderTrack();
     this.initItems();
     const player = this.createPlayer();
     this.itemsPlayerBehavior(player);
+  }
+  calcBoundBox() {
+    this.working_width = isMobile() ? this.scale.width : minWidth;
+    this.working_height = this.scale.height;
+    ///
   }
   initItems() {
     const road = Road.current;
@@ -39,7 +45,7 @@ export default class MainScene extends Phaser.Scene {
         road.tracks[2][col],
       ];
       const type = Phaser.Utils.Array.GetRandom(Object.values(ItemType));
-      const item = itemPool.spawn(path[0].x, path[0].y, type);
+      const item = itemPool.spawn(path[0].x, path[0].y - 10, type);
       if (item) this.defineItemBehavior(item, path);
     };
     const spawnRow = () => {
@@ -57,7 +63,7 @@ export default class MainScene extends Phaser.Scene {
     });
   }
   defineItemBehavior(item: Item, path: { x: number; y: number }[]) {
-    item.setScale(0.2);
+    item.setScale(0.4);
     const moveDuration = 1200;
     const curve = new Phaser.Curves.QuadraticBezier(
       new Phaser.Math.Vector2(path[0].x, path[0].y),
@@ -97,7 +103,7 @@ export default class MainScene extends Phaser.Scene {
       this.scale.height / 2,
       this.working_width,
       this.scale.height / 4,
-      this.scale.height - 10,
+      this.scale.height ,
     );
   }
   drawBoundBox() {
@@ -105,9 +111,6 @@ export default class MainScene extends Phaser.Scene {
       x: this.scale.width / 2,
       y: this.scale.height / 2,
     };
-    this.working_width = isMobile() ? this.scale.width : minWidth;
-    this.working_height = this.scale.height;
-    ///
     this.add
       .rectangle(
         center.x,
@@ -120,6 +123,19 @@ export default class MainScene extends Phaser.Scene {
       .setStrokeStyle(4, 0xff0000);
   }
   renderTrack() {
+    const startY = this.scale.height / 4;
+    const sky = this.add
+      .rectangle(0, 0, this.scale.width, startY, 0x4682b4)
+      .setOrigin(0);
+    const green = this.add
+      .rectangle(
+        0,
+        startY,
+        this.scale.width,
+        this.scale.height - startY,
+        0x3cb371,
+      )
+      .setOrigin(0);
     const paintRoad = new PaintRoad(this, Road.current);
     const onTick = () => {
       paintRoad.paint();

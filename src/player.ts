@@ -14,7 +14,7 @@ export class Player extends Phaser.GameObjects.Container {
     super(scene, x, y);
     Player.current = this;
     this.sprite = scene.add.sprite(0, 0, "player", 4).setOrigin(0.5);
-    const desireWidth = 64;
+    const desireWidth = 128;
     this.sprite.setScale(desireWidth / this.sprite.width);
     this.add(this.sprite);
 
