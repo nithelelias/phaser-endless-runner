@@ -2,6 +2,10 @@
 
 Proyecto desarrollado con **Phaser 3** que implementa las mecánicas clásicas de un **endless runner**, donde el jugador se desplaza automáticamente hacia adelante y puede **cambiar de carril**, **recoger ítems** y **evitar obstáculos** que aparecen de forma continua.
 
+
+link youtube explicacion: https://youtu.be/aJgfjUalAxY
+
+s
 ## 🎮 Características principales
 
 * 🛣️ **Sistema de carriles** (izquierda / centro / derecha)

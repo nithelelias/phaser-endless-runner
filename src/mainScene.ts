@@ -70,11 +70,16 @@ export default class MainScene extends Phaser.Scene {
       new Phaser.Math.Vector2(path[1].x, path[1].y),
       new Phaser.Math.Vector2(path[2].x, path[2].y),
     );
-    this.tweens.add({
+    this.tweens.chain({
       targets: item,
-      scale: 1,
-      duration: moveDuration * 0.3,
-      ease: "sine.inOut",
+      tweens: [
+        {
+          scale: 1,
+          duration: moveDuration * 0.3,
+          ease: "sine.inOut",
+        },
+        { scale: 1.4, duration: moveDuration * 0.5, ease: "sine.inOut" },
+      ],
     });
     this.tweens.addCounter({
       from: 0,
@@ -103,7 +108,7 @@ export default class MainScene extends Phaser.Scene {
       this.scale.height / 2,
       this.working_width,
       this.scale.height / 4,
-      this.scale.height ,
+      this.scale.height,
     );
   }
   drawBoundBox() {
